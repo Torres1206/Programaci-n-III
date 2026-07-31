@@ -1,0 +1,19 @@
+{
+  "name": "inventario-flow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CRUD de inventario para demostrar Git Flow y Pull Requests.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
+

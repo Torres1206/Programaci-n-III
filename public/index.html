@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aplicacion CRUD para gestionar productos e inventario." />
+    <title>Inventario Flow | Gestion de productos</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Inventario Flow, pagina principal">
+        <span class="brand-mark" aria-hidden="true">IF</span>
+        <span>Inventario Flow</span>
+      </a>
+      <div class="student-badge" title="Proyecto de Jose Torres">JT</div>
+    </header>
+
+    <main class="page" id="contenido">
+      <section class="page-heading" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Panel de inventario</p>
+          <h1 id="page-title">Gestion de productos</h1>
+          <p>Administra y supervisa tu inventario en un solo lugar.</p>
+        </div>
+        <span class="connection" id="connection-status" role="status">
+          <span class="connection-dot" aria-hidden="true"></span>
+          Verificando sistema
+        </span>
+      </section>
+
+      <section class="metrics" aria-label="Resumen del inventario">
+        <article class="metric-card">
+          <span class="metric-icon metric-icon--indigo" aria-hidden="true">#</span>
+          <div>
+            <p>Total de productos</p>
+            <strong id="metric-products">--</strong>
+            <small>Productos registrados</small>
+          </div>
+        </article>
+        <article class="metric-card">
+          <span class="metric-icon metric-icon--green" aria-hidden="true">U</span>
+          <div>
+            <p>Unidades en stock</p>
+            <strong id="metric-stock">--</strong>
+            <small>Stock disponible</small>
+          </div>
+        </article>
+        <article class="metric-card">
+          <span class="metric-icon metric-icon--green" aria-hidden="true">$</span>
+          <div>
+            <p>Valor del inventario</p>
+            <strong id="metric-value">RD$ --</strong>
+            <small>Precio por unidades</small>
+          </div>
+        </article>
+      </section>
+
+      <section class="inventory-card" aria-labelledby="inventory-title">
+        <h2 class="sr-only" id="inventory-title">Listado de productos</h2>
+
+        <div class="toolbar">
+          <label class="search-field" for="search-input">
+            <span aria-hidden="true">⌕</span>
+            <span class="sr-only">Buscar productos</span>
+            <input id="search-input" type="search" placeholder="Buscar por nombre o categoria..." disabled />
+          </label>
+          <label class="select-field" for="category-filter">
+            <span class="sr-only">Filtrar por categoria</span>
+            <select id="category-filter" disabled>
+              <option>Todas las categorias</option>
+            </select>
+          </label>
+          <button class="button button--primary" id="new-product-button" type="button" disabled>
+            <span aria-hidden="true">+</span>
+            Nuevo producto
+          </button>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Producto</th>
+                <th scope="col">Categoria</th>
+                <th scope="col">Precio</th>
+                <th scope="col">Stock</th>
+                <th scope="col">Estado</th>
+                <th scope="col" class="actions-heading">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="products-table-body">
+              <tr class="empty-row">
+                <td colspan="6">
+                  <div class="empty-state">
+                    <span aria-hidden="true">□</span>
+                    <strong>Preparando el catalogo</strong>
+                    <p>Los productos apareceran aqui cuando el modulo este listo.</p>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <footer class="table-footer">
+          <span id="results-summary">Sin productos cargados</span>
+          <span class="version-label">Inventario Flow v1.0</span>
+        </footer>
+      </section>
+    </main>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
+
