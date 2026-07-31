@@ -4,6 +4,7 @@ const state = {
   category: '',
   isSaving: false,
   editingProductId: null,
+  deletingProductId: null,
 };
 
 const elements = {
@@ -25,6 +26,10 @@ const elements = {
   categorySuggestions: document.querySelector('#category-suggestions'),
   dialogTitle: document.querySelector('#product-dialog-title'),
   dialogDescription: document.querySelector('#product-dialog-description'),
+  deleteDialog: document.querySelector('#delete-dialog'),
+  deleteProductName: document.querySelector('#delete-product-name'),
+  deleteCancel: document.querySelector('#delete-cancel'),
+  deleteConfirm: document.querySelector('#delete-confirm'),
 };
 
 const currencyFormatter = new Intl.NumberFormat('es-DO', {
@@ -142,7 +147,7 @@ function renderProducts() {
           <td>
             <div class="row-actions">
               <button class="action-button" type="button" data-action="edit" data-product-id="${escapeHtml(product.id)}" aria-label="Editar ${escapeHtml(product.name)}" title="Editar producto">✎</button>
-              <button class="action-button action-button--danger" type="button" aria-label="Eliminar ${escapeHtml(product.name)}" title="Eliminacion disponible en la proxima mejora" disabled>×</button>
+              <button class="action-button action-button--danger" type="button" data-action="delete" data-product-id="${escapeHtml(product.id)}" aria-label="Eliminar ${escapeHtml(product.name)}" title="Eliminar producto">×</button>
             </div>
           </td>
         </tr>`;
@@ -221,6 +226,53 @@ function openEditDialog(productId) {
 
 function closeProductDialog() {
   if (!state.isSaving) elements.productDialog.close();
+}
+
+function openDeleteDialog(productId) {
+  const product = state.products.find((item) => item.id === productId);
+  if (!product) {
+    showToast('No fue posible encontrar el producto seleccionado.', 'error');
+    return;
+  }
+
+  state.deletingProductId = productId;
+  elements.deleteProductName.textContent = product.name;
+  elements.deleteDialog.showModal();
+  requestAnimationFrame(() => elements.deleteCancel.focus());
+}
+
+function closeDeleteDialog() {
+  if (!elements.deleteConfirm.disabled) {
+    elements.deleteDialog.close();
+    state.deletingProductId = null;
+  }
+}
+
+async function deleteProduct() {
+  if (!state.deletingProductId || elements.deleteConfirm.disabled) return;
+
+  const productId = state.deletingProductId;
+  elements.deleteConfirm.disabled = true;
+  elements.deleteConfirm.textContent = 'Eliminando...';
+
+  try {
+    const response = await fetch(`/api/products/${encodeURIComponent(productId)}`, {
+      method: 'DELETE',
+    });
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.error || 'No fue posible eliminar el producto.');
+
+    state.products = state.products.filter((product) => product.id !== productId);
+    elements.deleteDialog.close();
+    state.deletingProductId = null;
+    render();
+    showToast('Producto eliminado correctamente.');
+  } catch (error) {
+    showToast(error.message, 'error');
+  } finally {
+    elements.deleteConfirm.disabled = false;
+    elements.deleteConfirm.textContent = 'Si, eliminar';
+  }
 }
 
 async function handleSaveProduct(event) {
@@ -323,10 +375,17 @@ elements.tableBody.addEventListener('click', (event) => {
   if (!actionButton) return;
   if (actionButton.dataset.action === 'edit') {
     openEditDialog(actionButton.dataset.productId);
+  } else if (actionButton.dataset.action === 'delete') {
+    openDeleteDialog(actionButton.dataset.productId);
   }
 });
 elements.productDialog.addEventListener('click', (event) => {
   if (event.target === elements.productDialog) closeProductDialog();
+});
+elements.deleteCancel.addEventListener('click', closeDeleteDialog);
+elements.deleteConfirm.addEventListener('click', deleteProduct);
+elements.deleteDialog.addEventListener('click', (event) => {
+  if (event.target === elements.deleteDialog) closeDeleteDialog();
 });
 
 loadProducts();
