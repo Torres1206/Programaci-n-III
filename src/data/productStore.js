@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { randomUUID } from 'node:crypto';
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 export const defaultDataFile = path.resolve(currentDirectory, '../../data/products.json');
@@ -56,5 +57,18 @@ export class ProductStore {
     const products = await this.readProducts();
     return products.find((product) => product.id === id) ?? null;
   }
-}
 
+  async create(input) {
+    const products = await this.readProducts();
+    const timestamp = new Date().toISOString();
+    const product = {
+      id: `prd-${randomUUID()}`,
+      ...input,
+      createdAt: timestamp,
+      updatedAt: timestamp,
+    };
+    products.push(product);
+    await this.writeProducts(products);
+    return product;
+  }
+}

@@ -562,6 +562,118 @@ tbody tr:not(.empty-row):hover {
   background: var(--danger);
 }
 
+.modal {
+  width: min(620px, calc(100% - 28px));
+  max-height: calc(100vh - 36px);
+  padding: 0;
+  overflow: auto;
+  background: var(--surface);
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 24px 80px rgba(16, 24, 40, 0.24);
+}
+
+.modal::backdrop {
+  background: rgba(16, 24, 40, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.product-form {
+  padding: 0;
+}
+
+.modal-header {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 24px 26px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.45rem;
+  letter-spacing: -0.025em;
+}
+
+.modal-header p:not(.eyebrow) {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.modal-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  color: #475467;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding: 24px 26px 26px;
+}
+
+.form-field {
+  display: grid;
+  gap: 7px;
+  align-content: start;
+  color: #344054;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.form-field--full {
+  grid-column: 1 / -1;
+}
+
+.form-field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  outline: 0;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.form-field input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.form-field input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.field-error {
+  min-height: 1.15em;
+  color: var(--danger);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding: 18px 26px;
+  background: var(--surface-soft);
+  border-top: 1px solid var(--border);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -635,6 +747,24 @@ tbody tr:not(.empty-row):hover {
     align-items: flex-start;
     flex-direction: column;
     padding-block: 14px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    padding-inline: 20px;
+  }
+
+  .form-field--full {
+    grid-column: auto;
+  }
+
+  .modal-header,
+  .modal-footer {
+    padding-inline: 20px;
+  }
+
+  .modal-footer {
+    flex-direction: column-reverse;
   }
 }
 

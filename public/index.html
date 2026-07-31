@@ -74,7 +74,7 @@
               <option>Todas las categorias</option>
             </select>
           </label>
-          <button class="button button--primary" id="new-product-button" type="button" disabled>
+          <button class="button button--primary" id="new-product-button" type="button">
             <span aria-hidden="true">+</span>
             Nuevo producto
           </button>
@@ -112,6 +112,51 @@
         </footer>
       </section>
     </main>
+
+    <dialog class="modal" id="product-dialog" aria-labelledby="product-dialog-title">
+      <form class="product-form" id="product-form" novalidate>
+        <header class="modal-header">
+          <div>
+            <p class="eyebrow">Inventario Flow</p>
+            <h2 id="product-dialog-title">Registrar producto</h2>
+            <p>Completa la informacion para agregarlo al inventario.</p>
+          </div>
+          <button class="modal-close" id="product-dialog-close" type="button" aria-label="Cerrar formulario">×</button>
+        </header>
+
+        <div class="form-grid">
+          <label class="form-field form-field--full" for="product-name">
+            <span>Nombre del producto</span>
+            <input id="product-name" name="name" type="text" minlength="3" maxlength="80" autocomplete="off" required />
+            <small class="field-error" data-error-for="name"></small>
+          </label>
+
+          <label class="form-field form-field--full" for="product-category">
+            <span>Categoria</span>
+            <input id="product-category" name="category" type="text" minlength="2" maxlength="40" list="category-suggestions" autocomplete="off" required />
+            <datalist id="category-suggestions"></datalist>
+            <small class="field-error" data-error-for="category"></small>
+          </label>
+
+          <label class="form-field" for="product-price">
+            <span>Precio (RD$)</span>
+            <input id="product-price" name="price" type="number" min="0.01" max="10000000" step="0.01" inputmode="decimal" required />
+            <small class="field-error" data-error-for="price"></small>
+          </label>
+
+          <label class="form-field" for="product-stock">
+            <span>Unidades en stock</span>
+            <input id="product-stock" name="stock" type="number" min="0" max="1000000" step="1" inputmode="numeric" required />
+            <small class="field-error" data-error-for="stock"></small>
+          </label>
+        </div>
+
+        <footer class="modal-footer">
+          <button class="button button--secondary" id="product-dialog-cancel" type="button">Cancelar</button>
+          <button class="button button--primary" id="product-submit" type="submit">Guardar producto</button>
+        </footer>
+      </form>
+    </dialog>
 
     <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
   </body>
