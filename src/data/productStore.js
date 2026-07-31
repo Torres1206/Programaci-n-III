@@ -87,4 +87,14 @@ export class ProductStore {
     await this.writeProducts(products);
     return updatedProduct;
   }
+
+  async delete(id) {
+    const products = await this.readProducts();
+    const index = products.findIndex((product) => product.id === id);
+    if (index === -1) return null;
+
+    const [deletedProduct] = products.splice(index, 1);
+    await this.writeProducts(products);
+    return deletedProduct;
+  }
 }

@@ -1,16 +1,70 @@
 # Inventario Flow
 
-Proyecto individual para la asignatura Programacion III. La aplicacion permite administrar un inventario de productos y demuestra un flujo de trabajo basado en ramas, commits y Pull Requests.
+Aplicacion web CRUD para administrar productos, desarrollada como proyecto individual de Programacion III. Incluye persistencia en un archivo JSON, API REST, validaciones en servidor y cliente, busqueda, filtros, metricas y una interfaz responsive.
 
-## Estado del proyecto
+## Funciones principales
 
-El repositorio se construye de forma incremental en cinco ramas de trabajo. Al completar los Pull Requests, la rama `main` contendra una aplicacion CRUD funcional.
+- Consultar y buscar productos por nombre o categoria.
+- Filtrar el catalogo por categoria.
+- Registrar productos con validacion de datos.
+- Editar nombre, categoria, precio y stock.
+- Eliminar mediante un cuadro de confirmacion.
+- Calcular productos registrados, unidades y valor total del inventario.
+- Persistir los cambios en `data/products.json`.
+- Ejecutar pruebas automaticas del ciclo CRUD.
 
-## Ramas de integracion
+## Tecnologias
 
-- `main`: version final y estable.
-- `dev`: integracion de desarrollo.
-- `qa`: validacion antes de produccion.
+- Node.js 20 o superior.
+- Express 5.
+- HTML, CSS y JavaScript sin frameworks en el frontend.
+- Modulo nativo `node:test` para pruebas.
 
-Consulta [docs/PULL_REQUEST_PLAN.md](docs/PULL_REQUEST_PLAN.md) para seguir el orden obligatorio de los 15 Pull Requests.
+## Ejecucion local
 
+```bash
+npm install
+npm start
+```
+
+Abre `http://localhost:3000` en el navegador.
+
+## Pruebas
+
+```bash
+npm test
+```
+
+Las pruebas utilizan un archivo temporal, por lo que no modifican los productos de demostracion.
+
+## API REST
+
+| Metodo | Ruta | Operacion |
+| --- | --- | --- |
+| `GET` | `/api/products` | Listar productos |
+| `GET` | `/api/products/:id` | Consultar un producto |
+| `POST` | `/api/products` | Crear un producto |
+| `PUT` | `/api/products/:id` | Actualizar un producto |
+| `DELETE` | `/api/products/:id` | Eliminar un producto |
+
+## Git Flow aplicado
+
+Ramas de integracion:
+
+- `main`: entrega final y estable.
+- `dev`: integracion del trabajo de desarrollo.
+- `qa`: validacion funcional antes de la liberacion.
+
+Ramas de trabajo, en orden:
+
+1. `feature/project-setup`
+2. `feature/product-catalog`
+3. `feature/create-product`
+4. `feature/edit-product`
+5. `hotfix/delete-confirmation`
+
+Cada rama genera un Pull Request hacia `dev`, otro hacia `qa` y otro hacia `main`, para un total de 15. Consulta [la guia de entrega](docs/GITHUB_DELIVERY_GUIDE.md) antes de crear los PR.
+
+## Autor
+
+Jose Torres - Proyecto individual, Programacion III.
