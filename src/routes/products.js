@@ -54,6 +54,18 @@ export function createProductsRouter(productStore) {
     }
   });
 
+  router.delete('/:id', async (request, response, next) => {
+    try {
+      const product = await productStore.delete(request.params.id);
+      if (!product) {
+        return response.status(404).json({ error: 'Producto no encontrado.' });
+      }
+      return response.json({ data: product });
+    } catch (error) {
+      return next(error);
+    }
+  });
+
   router.get('/:id', async (request, response, next) => {
     try {
       const product = await productStore.getById(request.params.id);

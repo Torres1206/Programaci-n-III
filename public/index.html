@@ -158,6 +158,21 @@
       </form>
     </dialog>
 
+    <dialog class="modal modal--confirmation" id="delete-dialog" aria-labelledby="delete-dialog-title">
+      <div class="confirmation-content">
+        <span class="confirmation-icon" aria-hidden="true">!</span>
+        <h2 id="delete-dialog-title">Eliminar producto</h2>
+        <p>
+          Vas a eliminar <strong id="delete-product-name">este producto</strong>.
+          Esta accion no se puede deshacer.
+        </p>
+      </div>
+      <footer class="modal-footer">
+        <button class="button button--secondary" id="delete-cancel" type="button">Cancelar</button>
+        <button class="button button--danger" id="delete-confirm" type="button">Si, eliminar</button>
+      </footer>
+    </dialog>
+
     <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
   </body>
 </html>
