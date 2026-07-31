@@ -71,4 +71,20 @@ export class ProductStore {
     await this.writeProducts(products);
     return product;
   }
+
+  async update(id, input) {
+    const products = await this.readProducts();
+    const index = products.findIndex((product) => product.id === id);
+    if (index === -1) return null;
+
+    const updatedProduct = {
+      ...products[index],
+      ...input,
+      id,
+      updatedAt: new Date().toISOString(),
+    };
+    products[index] = updatedProduct;
+    await this.writeProducts(products);
+    return updatedProduct;
+  }
 }
