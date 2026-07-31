@@ -2,6 +2,7 @@ const state = {
   products: [],
   search: '',
   category: '',
+  isSaving: false,
 };
 
 const elements = {
@@ -14,6 +15,13 @@ const elements = {
   tableBody: document.querySelector('#products-table-body'),
   resultsSummary: document.querySelector('#results-summary'),
   toastRegion: document.querySelector('#toast-region'),
+  newProductButton: document.querySelector('#new-product-button'),
+  productDialog: document.querySelector('#product-dialog'),
+  productForm: document.querySelector('#product-form'),
+  productSubmit: document.querySelector('#product-submit'),
+  dialogClose: document.querySelector('#product-dialog-close'),
+  dialogCancel: document.querySelector('#product-dialog-cancel'),
+  categorySuggestions: document.querySelector('#category-suggestions'),
 };
 
 const currencyFormatter = new Intl.NumberFormat('es-DO', {
@@ -94,6 +102,9 @@ function renderCategories() {
     )),
   ].join('');
   elements.category.value = selectedCategory;
+  elements.categorySuggestions.innerHTML = categories
+    .map((category) => `<option value="${escapeHtml(category)}"></option>`)
+    .join('');
 }
 
 function renderProducts() {
@@ -154,6 +165,80 @@ function showToast(message, type = 'success') {
   setTimeout(() => toast.remove(), 3500);
 }
 
+function clearFieldErrors() {
+  elements.productForm.querySelectorAll('[data-error-for]').forEach((element) => {
+    element.textContent = '';
+  });
+  elements.productForm.querySelectorAll('[aria-invalid="true"]').forEach((element) => {
+    element.removeAttribute('aria-invalid');
+  });
+}
+
+function showFieldErrors(errors = {}) {
+  clearFieldErrors();
+  Object.entries(errors).forEach(([field, message]) => {
+    const input = elements.productForm.elements.namedItem(field);
+    const errorElement = elements.productForm.querySelector(`[data-error-for="${field}"]`);
+    if (input) input.setAttribute('aria-invalid', 'true');
+    if (errorElement) errorElement.textContent = message;
+  });
+}
+
+function openCreateDialog() {
+  elements.productForm.reset();
+  clearFieldErrors();
+  elements.productDialog.showModal();
+  requestAnimationFrame(() => elements.productForm.elements.name.focus());
+}
+
+function closeProductDialog() {
+  if (!state.isSaving) elements.productDialog.close();
+}
+
+async function handleCreateProduct(event) {
+  event.preventDefault();
+  if (state.isSaving) return;
+
+  clearFieldErrors();
+  const formData = new FormData(elements.productForm);
+  const productData = {
+    name: formData.get('name'),
+    category: formData.get('category'),
+    price: formData.get('price'),
+    stock: formData.get('stock'),
+  };
+
+  state.isSaving = true;
+  elements.productSubmit.disabled = true;
+  elements.productSubmit.textContent = 'Guardando...';
+
+  try {
+    const response = await fetch('/api/products', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(productData),
+    });
+    const payload = await response.json();
+
+    if (!response.ok) {
+      if (payload.details) showFieldErrors(payload.details);
+      throw new Error(payload.error || 'No fue posible registrar el producto.');
+    }
+
+    state.products.push(payload.data);
+    state.products.sort((first, second) => first.name.localeCompare(second.name, 'es'));
+    elements.productDialog.close();
+    render();
+    showToast('Producto registrado correctamente.');
+  } catch (error) {
+    showToast(error.message, 'error');
+  } finally {
+    state.isSaving = false;
+    elements.productSubmit.disabled = false;
+    elements.productSubmit.textContent = 'Guardar producto';
+  }
+}
+
 async function loadProducts() {
   elements.tableBody.innerHTML = '<tr><td class="loading-cell" colspan="6">Cargando productos...</td></tr>';
 
@@ -185,6 +270,14 @@ elements.search.addEventListener('input', (event) => {
 elements.category.addEventListener('change', (event) => {
   state.category = event.target.value;
   renderProducts();
+});
+
+elements.newProductButton.addEventListener('click', openCreateDialog);
+elements.dialogClose.addEventListener('click', closeProductDialog);
+elements.dialogCancel.addEventListener('click', closeProductDialog);
+elements.productForm.addEventListener('submit', handleCreateProduct);
+elements.productDialog.addEventListener('click', (event) => {
+  if (event.target === elements.productDialog) closeProductDialog();
 });
 
 loadProducts();
