@@ -34,6 +34,26 @@ export function createProductsRouter(productStore) {
     }
   });
 
+  router.put('/:id', async (request, response, next) => {
+    try {
+      const validation = validateProduct(request.body);
+      if (!validation.isValid) {
+        return response.status(422).json({
+          error: 'Revisa los datos enviados.',
+          details: validation.errors,
+        });
+      }
+
+      const product = await productStore.update(request.params.id, validation.value);
+      if (!product) {
+        return response.status(404).json({ error: 'Producto no encontrado.' });
+      }
+      return response.json({ data: product });
+    } catch (error) {
+      return next(error);
+    }
+  });
+
   router.get('/:id', async (request, response, next) => {
     try {
       const product = await productStore.getById(request.params.id);
