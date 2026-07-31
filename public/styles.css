@@ -674,6 +674,46 @@ tbody tr:not(.empty-row):hover {
   border-top: 1px solid var(--border);
 }
 
+.modal--confirmation {
+  width: min(460px, calc(100% - 28px));
+}
+
+.confirmation-content {
+  display: grid;
+  justify-items: center;
+  padding: 30px 28px 24px;
+  text-align: center;
+}
+
+.confirmation-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 16px;
+  color: var(--danger);
+  background: var(--danger-soft);
+  border: 1px solid #fecaca;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  font-weight: 850;
+}
+
+.confirmation-content h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.confirmation-content p {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.confirmation-content strong {
+  color: var(--text);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
