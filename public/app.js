@@ -3,6 +3,7 @@ const state = {
   search: '',
   category: '',
   isSaving: false,
+  editingProductId: null,
 };
 
 const elements = {
@@ -22,6 +23,8 @@ const elements = {
   dialogClose: document.querySelector('#product-dialog-close'),
   dialogCancel: document.querySelector('#product-dialog-cancel'),
   categorySuggestions: document.querySelector('#category-suggestions'),
+  dialogTitle: document.querySelector('#product-dialog-title'),
+  dialogDescription: document.querySelector('#product-dialog-description'),
 };
 
 const currencyFormatter = new Intl.NumberFormat('es-DO', {
@@ -138,7 +141,7 @@ function renderProducts() {
           <td><span class="status-badge ${status.className}">${status.label}</span></td>
           <td>
             <div class="row-actions">
-              <button class="action-button" type="button" aria-label="Editar ${escapeHtml(product.name)}" title="Edicion disponible en la proxima mejora" disabled>✎</button>
+              <button class="action-button" type="button" data-action="edit" data-product-id="${escapeHtml(product.id)}" aria-label="Editar ${escapeHtml(product.name)}" title="Editar producto">✎</button>
               <button class="action-button action-button--danger" type="button" aria-label="Eliminar ${escapeHtml(product.name)}" title="Eliminacion disponible en la proxima mejora" disabled>×</button>
             </div>
           </td>
@@ -185,8 +188,33 @@ function showFieldErrors(errors = {}) {
 }
 
 function openCreateDialog() {
+  state.editingProductId = null;
   elements.productForm.reset();
   clearFieldErrors();
+  elements.dialogTitle.textContent = 'Registrar producto';
+  elements.dialogDescription.textContent = 'Completa la informacion para agregarlo al inventario.';
+  elements.productSubmit.textContent = 'Guardar producto';
+  elements.productDialog.showModal();
+  requestAnimationFrame(() => elements.productForm.elements.name.focus());
+}
+
+function openEditDialog(productId) {
+  const product = state.products.find((item) => item.id === productId);
+  if (!product) {
+    showToast('No fue posible encontrar el producto seleccionado.', 'error');
+    return;
+  }
+
+  state.editingProductId = productId;
+  elements.productForm.reset();
+  clearFieldErrors();
+  elements.productForm.elements.name.value = product.name;
+  elements.productForm.elements.category.value = product.category;
+  elements.productForm.elements.price.value = product.price;
+  elements.productForm.elements.stock.value = product.stock;
+  elements.dialogTitle.textContent = 'Editar producto';
+  elements.dialogDescription.textContent = 'Actualiza los datos y guarda los cambios.';
+  elements.productSubmit.textContent = 'Guardar cambios';
   elements.productDialog.showModal();
   requestAnimationFrame(() => elements.productForm.elements.name.focus());
 }
@@ -195,7 +223,7 @@ function closeProductDialog() {
   if (!state.isSaving) elements.productDialog.close();
 }
 
-async function handleCreateProduct(event) {
+async function handleSaveProduct(event) {
   event.preventDefault();
   if (state.isSaving) return;
 
@@ -213,8 +241,12 @@ async function handleCreateProduct(event) {
   elements.productSubmit.textContent = 'Guardando...';
 
   try {
-    const response = await fetch('/api/products', {
-      method: 'POST',
+    const isEditing = Boolean(state.editingProductId);
+    const endpoint = isEditing
+      ? `/api/products/${encodeURIComponent(state.editingProductId)}`
+      : '/api/products';
+    const response = await fetch(endpoint, {
+      method: isEditing ? 'PUT' : 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(productData),
     });
@@ -225,17 +257,27 @@ async function handleCreateProduct(event) {
       throw new Error(payload.error || 'No fue posible registrar el producto.');
     }
 
-    state.products.push(payload.data);
+    if (isEditing) {
+      state.products = state.products.map((product) => (
+        product.id === payload.data.id ? payload.data : product
+      ));
+    } else {
+      state.products.push(payload.data);
+    }
     state.products.sort((first, second) => first.name.localeCompare(second.name, 'es'));
     elements.productDialog.close();
     render();
-    showToast('Producto registrado correctamente.');
+    showToast(isEditing
+      ? 'Producto actualizado correctamente.'
+      : 'Producto registrado correctamente.');
   } catch (error) {
     showToast(error.message, 'error');
   } finally {
     state.isSaving = false;
     elements.productSubmit.disabled = false;
-    elements.productSubmit.textContent = 'Guardar producto';
+    elements.productSubmit.textContent = state.editingProductId
+      ? 'Guardar cambios'
+      : 'Guardar producto';
   }
 }
 
@@ -275,7 +317,14 @@ elements.category.addEventListener('change', (event) => {
 elements.newProductButton.addEventListener('click', openCreateDialog);
 elements.dialogClose.addEventListener('click', closeProductDialog);
 elements.dialogCancel.addEventListener('click', closeProductDialog);
-elements.productForm.addEventListener('submit', handleCreateProduct);
+elements.productForm.addEventListener('submit', handleSaveProduct);
+elements.tableBody.addEventListener('click', (event) => {
+  const actionButton = event.target.closest('[data-action]');
+  if (!actionButton) return;
+  if (actionButton.dataset.action === 'edit') {
+    openEditDialog(actionButton.dataset.productId);
+  }
+});
 elements.productDialog.addEventListener('click', (event) => {
   if (event.target === elements.productDialog) closeProductDialog();
 });
