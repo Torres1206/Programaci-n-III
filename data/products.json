@@ -1,0 +1,75 @@
+[
+  {
+    "id": "prd-1001",
+    "name": "Auriculares Bluetooth Pro",
+    "category": "Electronica",
+    "price": 4295,
+    "stock": 42,
+    "createdAt": "2026-07-01T14:00:00.000Z",
+    "updatedAt": "2026-07-25T15:30:00.000Z"
+  },
+  {
+    "id": "prd-1002",
+    "name": "Teclado mecanico K87",
+    "category": "Accesorios",
+    "price": 3150,
+    "stock": 18,
+    "createdAt": "2026-07-02T14:00:00.000Z",
+    "updatedAt": "2026-07-25T15:30:00.000Z"
+  },
+  {
+    "id": "prd-1003",
+    "name": "Monitor QHD de 27 pulgadas",
+    "category": "Monitores",
+    "price": 18900,
+    "stock": 5,
+    "createdAt": "2026-07-03T14:00:00.000Z",
+    "updatedAt": "2026-07-26T11:15:00.000Z"
+  },
+  {
+    "id": "prd-1004",
+    "name": "Mouse inalambrico Ergo",
+    "category": "Accesorios",
+    "price": 2250,
+    "stock": 0,
+    "createdAt": "2026-07-04T14:00:00.000Z",
+    "updatedAt": "2026-07-27T09:20:00.000Z"
+  },
+  {
+    "id": "prd-1005",
+    "name": "SSD NVMe de 1 TB",
+    "category": "Almacenamiento",
+    "price": 5750,
+    "stock": 26,
+    "createdAt": "2026-07-05T14:00:00.000Z",
+    "updatedAt": "2026-07-27T10:00:00.000Z"
+  },
+  {
+    "id": "prd-1006",
+    "name": "Webcam Full HD",
+    "category": "Electronica",
+    "price": 3650,
+    "stock": 9,
+    "createdAt": "2026-07-06T14:00:00.000Z",
+    "updatedAt": "2026-07-28T08:10:00.000Z"
+  },
+  {
+    "id": "prd-1007",
+    "name": "Hub USB-C 7 en 1",
+    "category": "Conectividad",
+    "price": 2890,
+    "stock": 14,
+    "createdAt": "2026-07-07T14:00:00.000Z",
+    "updatedAt": "2026-07-28T12:45:00.000Z"
+  },
+  {
+    "id": "prd-1008",
+    "name": "Base ajustable para laptop",
+    "category": "Oficina",
+    "price": 1950,
+    "stock": 4,
+    "createdAt": "2026-07-08T14:00:00.000Z",
+    "updatedAt": "2026-07-29T16:20:00.000Z"
+  }
+]
+
