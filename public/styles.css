@@ -397,6 +397,105 @@ tbody tr:not(.empty-row):hover {
   text-align: right;
 }
 
+.product-cell {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-width: 240px;
+}
+
+.product-symbol {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+  border: 1px solid #dfe3ff;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.product-name {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.money,
+.stock-number {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 9px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.status-badge--available {
+  color: var(--success);
+  background: var(--success-soft);
+  border-color: #bbf7d0;
+}
+
+.status-badge--low {
+  color: var(--warning);
+  background: var(--warning-soft);
+  border-color: #fed7aa;
+}
+
+.status-badge--empty {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-color: #fecaca;
+}
+
+.row-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.action-button {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: #475467;
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  font-weight: 800;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.action-button:not(:disabled):hover {
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-color: #c7d2fe;
+}
+
+.action-button--danger:not(:disabled):hover {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-color: #fecaca;
+}
+
+.loading-cell {
+  padding: 48px 20px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
 .empty-state {
   display: grid;
   justify-items: center;
@@ -549,4 +648,3 @@ tbody tr:not(.empty-row):hover {
     transition-duration: 0.01ms !important;
   }
 }
-
