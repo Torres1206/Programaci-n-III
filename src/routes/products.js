@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { validateProduct } from '../services/productValidator.js';
 
 export function createProductsRouter(productStore) {
   const router = Router();
@@ -12,6 +13,24 @@ export function createProductsRouter(productStore) {
       response.json({ data: products, total: products.length });
     } catch (error) {
       next(error);
+    }
+  });
+
+  router.post('/', async (request, response, next) => {
+    try {
+      const validation = validateProduct(request.body);
+      if (!validation.isValid) {
+        return response.status(422).json({
+          error: 'Revisa los datos enviados.',
+          details: validation.errors,
+        });
+      }
+
+      const product = await productStore.create(validation.value);
+      response.location(`/api/products/${product.id}`);
+      return response.status(201).json({ data: product });
+    } catch (error) {
+      return next(error);
     }
   });
 
@@ -29,4 +48,3 @@ export function createProductsRouter(productStore) {
 
   return router;
 }
-
